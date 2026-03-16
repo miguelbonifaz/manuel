@@ -6,23 +6,56 @@ import SalesChart from './components/SalesChart'
 import TopProducts from './components/TopProducts'
 import Transactions from './components/Transactions'
 import FooterInfo from './components/FooterInfo'
+import NuevaVenta from './views/NuevaVenta'
+import Catalogo from './views/Catalogo'
+import Inventario from './views/Inventario'
+import Clientes from './views/Clientes'
+import Facturacion from './views/Facturacion'
+import ReporteVentas from './views/ReporteVentas'
+import ReporteProductos from './views/ReporteProductos'
+import CajaTurnos from './views/CajaTurnos'
+import Configuracion from './views/Configuracion'
+import Empleados from './views/Empleados'
+
+function Dashboard() {
+  return (
+    <>
+      <Metrics />
+      <div className="panels-row">
+        <SalesChart />
+        <TopProducts />
+      </div>
+      <Transactions />
+      <FooterInfo />
+    </>
+  )
+}
+
+const views = {
+  'Panel general': Dashboard,
+  'Nueva venta': NuevaVenta,
+  'Catálogo': Catalogo,
+  'Inventario': Inventario,
+  'Clientes': Clientes,
+  'Facturación': Facturacion,
+  'Ventas': ReporteVentas,
+  'Productos': ReporteProductos,
+  'Caja / Turnos': CajaTurnos,
+  'Configuración': Configuracion,
+  'Empleados': Empleados,
+}
 
 export default function App() {
   const [active, setActive] = useState('Panel general')
+  const View = views[active] || Dashboard
 
   return (
     <div className="app">
       <Sidebar active={active} onNav={setActive} />
       <div className="main">
-        <Topbar />
+        <Topbar title={active} />
         <div className="content">
-          <Metrics />
-          <div className="panels-row">
-            <SalesChart />
-            <TopProducts />
-          </div>
-          <Transactions />
-          <FooterInfo />
+          <View />
         </div>
       </div>
     </div>

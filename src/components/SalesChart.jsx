@@ -10,7 +10,7 @@ import { Bar } from 'react-chartjs-2'
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip)
 
 const labels = ['08h','09h','10h','11h','12h','13h','14h','15h']
-const values = [180, 420, 610, 890, 1050, 720, 490, 280]
+const values = [2800, 6400, 9200, 13500, 16000, 10800, 7400, 4200]
 const peakIndex = values.indexOf(Math.max(...values))
 
 export default function SalesChart() {

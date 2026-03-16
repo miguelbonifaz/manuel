@@ -1,0 +1,83 @@
+const topProductos = [
+  { nombre: 'Café americano', categoria: 'Bebidas', unidades: 584, ingresos: 20440.00 },
+  { nombre: 'Croissant', categoria: 'Panadería', unidades: 427, ingresos: 12810.00 },
+  { nombre: 'Capuchino', categoria: 'Bebidas', unidades: 350, ingresos: 17500.00 },
+  { nombre: 'Torta de jamón', categoria: 'Comida', unidades: 266, ingresos: 17290.00 },
+  { nombre: 'Jugo de naranja', categoria: 'Bebidas', unidades: 182, ingresos: 6370.00 },
+  { nombre: 'Ensalada César', categoria: 'Comida', unidades: 156, ingresos: 13260.00 },
+  { nombre: 'Latte', categoria: 'Bebidas', unidades: 148, ingresos: 8140.00 },
+  { nombre: 'Pastel de chocolate', categoria: 'Postres', unidades: 130, ingresos: 7150.00 },
+  { nombre: 'Brownie', categoria: 'Postres', unidades: 115, ingresos: 4600.00 },
+  { nombre: 'Chilaquiles', categoria: 'Comida', unidades: 98, ingresos: 7350.00 },
+]
+
+const categorias = [
+  { nombre: 'Bebidas', unidades: 1264, ingresos: 52450.00, pct: 42 },
+  { nombre: 'Comida', unidades: 520, ingresos: 37900.00, pct: 33 },
+  { nombre: 'Panadería', unidades: 449, ingresos: 14180.00, pct: 12 },
+  { nombre: 'Postres', unidades: 245, ingresos: 11750.00, pct: 13 },
+]
+
+export default function ReporteProductos() {
+  const maxUnidades = topProductos[0].unidades
+
+  return (
+    <>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 12, marginBottom: 12 }}>
+        <div className="tx-panel">
+          <div className="panel-hd" style={{ marginBottom: '1rem' }}>
+            <span className="panel-title">Top productos — Semana</span>
+            <span className="panel-chip">UNIDADES</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Producto</th><th>Categoría</th><th>Unidades</th><th>Ingresos</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topProductos.map((p, i) => (
+                <tr key={p.nombre}>
+                  <td className="mono" style={{ color: i === 0 ? 'var(--accent)' : undefined }}>{i + 1}</td>
+                  <td style={{ fontWeight: 500 }}>{p.nombre}</td>
+                  <td style={{ fontSize: 12, color: 'var(--muted)' }}>{p.categoria}</td>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <div style={{ width: 60, height: 3, background: 'var(--surface3)', borderRadius: 99, overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${(p.unidades / maxUnidades) * 100}%`, background: 'var(--accent)', borderRadius: 99 }} />
+                      </div>
+                      <span className="mono" style={{ fontSize: 12 }}>{p.unidades}</span>
+                    </div>
+                  </td>
+                  <td className="amt">${p.ingresos.toLocaleString('en', { minimumFractionDigits: 2 })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="panel">
+          <div className="panel-hd">
+            <span className="panel-title">Por categoría</span>
+            <span className="panel-chip">SEMANA</span>
+          </div>
+          {categorias.map(c => (
+            <div key={c.nombre} style={{ marginBottom: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text)' }}>{c.nombre}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>{c.pct}%</span>
+              </div>
+              <div style={{ width: '100%', height: 6, background: 'var(--surface3)', borderRadius: 99, overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: `${c.pct}%`, background: 'var(--accent)', borderRadius: 99, transition: 'width 0.3s ease' }} />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4, fontSize: 11, color: 'var(--muted)' }}>
+                <span>{c.unidades} uds</span>
+                <span>${c.ingresos.toLocaleString('en', { minimumFractionDigits: 2 })}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  )
+}

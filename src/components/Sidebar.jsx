@@ -43,7 +43,7 @@ export default function Sidebar({ active, onNav }) {
         </div>
         <div>
           <div className="logo-text">VENTA·POS</div>
-          <div className="logo-sub">Terminal 01 — GYE</div>
+          <div className="logo-sub">Terminal 01 — CDMX</div>
         </div>
       </div>
 

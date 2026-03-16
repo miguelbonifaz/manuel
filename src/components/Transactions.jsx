@@ -1,9 +1,9 @@
 const txs = [
-  { folio: '#0047', hora: '14:38', cliente: 'Consumidor final', metodo: 'Tarjeta',      estado: 'paid', total: '$128.50' },
-  { folio: '#0046', hora: '14:21', cliente: 'María Lozano',     metodo: 'Efectivo',     estado: 'paid', total: '$55.00' },
-  { folio: '#0045', hora: '14:05', cliente: 'Carlos Riera',     metodo: 'Transferencia',estado: 'pend', total: '$210.00' },
-  { folio: '#0044', hora: '13:50', cliente: 'Consumidor final', metodo: 'Tarjeta',      estado: 'void', total: '$44.00' },
-  { folio: '#0043', hora: '13:32', cliente: 'Empresa ABC',      metodo: 'Transferencia',estado: 'paid', total: '$380.00' },
+  { folio: '#0047', hora: '14:38', cliente: 'Público en general',       metodo: 'Tarjeta',      estado: 'paid', total: '$1,856.00' },
+  { folio: '#0046', hora: '14:21', cliente: 'María López Hernández',    metodo: 'Efectivo',     estado: 'paid', total: '$850.00' },
+  { folio: '#0045', hora: '14:05', cliente: 'Carlos García Martínez',   metodo: 'Transferencia',estado: 'pend', total: '$3,200.00' },
+  { folio: '#0044', hora: '13:50', cliente: 'Público en general',       metodo: 'Tarjeta',      estado: 'void', total: '$680.00' },
+  { folio: '#0043', hora: '13:32', cliente: 'Distribuidora del Norte',  metodo: 'Transferencia',estado: 'paid', total: '$5,800.00' },
 ]
 
 const badgeMap = {
