@@ -171,6 +171,47 @@ export default function CajaTurnos() {
             ))}
           </tbody>
         </table>
+        <div className="mobile-cards">
+          {turnos.map((t, i) => (
+            <div className="m-card" key={`${t.fecha}-${t.cajero}-${i}`}>
+              <div className="m-card-header">
+                <span className="m-card-title">{t.cajero}</span>
+                <span
+                  className={`badge ${t.estado === "abierto" ? "b-pend" : "b-paid"}`}
+                >
+                  {t.estado === "abierto" ? "Abierto" : "Cerrado"}
+                </span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Fecha</span>
+                <span className="m-card-value">{t.fecha}</span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Horario</span>
+                <span className="m-card-value">
+                  {t.apertura} — {t.cierre}
+                </span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Apertura</span>
+                <span className="m-card-value">
+                  $
+                  {t.montoApertura.toLocaleString("en", {
+                    minimumFractionDigits: 2,
+                  })}
+                </span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Cierre</span>
+                <span className="m-card-value bold">
+                  {t.montoCierre !== null
+                    ? `$${t.montoCierre.toLocaleString("en", { minimumFractionDigits: 2 })}`
+                    : "—"}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );

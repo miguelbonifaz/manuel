@@ -129,6 +129,34 @@ export default function ReporteProductos() {
               ))}
             </tbody>
           </table>
+          <div className="mobile-cards">
+            {topProductos.map((p, i) => (
+              <div className="m-card" key={p.nombre}>
+                <div className="m-card-header">
+                  <span className="m-card-title">
+                    #{i + 1} {p.nombre}
+                  </span>
+                </div>
+                <div className="m-card-row">
+                  <span className="m-card-label">Categoría</span>
+                  <span className="m-card-value">{p.categoria}</span>
+                </div>
+                <div className="m-card-row">
+                  <span className="m-card-label">Unidades</span>
+                  <span className="m-card-value">{p.unidades}</span>
+                </div>
+                <div className="m-card-row">
+                  <span className="m-card-label">Ingresos</span>
+                  <span className="m-card-value bold">
+                    $
+                    {p.ingresos.toLocaleString("en", {
+                      minimumFractionDigits: 2,
+                    })}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="panel">

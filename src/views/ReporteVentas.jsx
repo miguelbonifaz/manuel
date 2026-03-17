@@ -152,6 +152,47 @@ export default function ReporteVentas() {
             ))}
           </tbody>
         </table>
+        <div className="mobile-cards">
+          {ventasDiarias.map((v) => (
+            <div className="m-card" key={v.fecha}>
+              <div className="m-card-header">
+                <span className="m-card-title">{v.fecha}</span>
+                <span className="m-card-value bold">
+                  ${v.total.toLocaleString("en", { minimumFractionDigits: 2 })}
+                </span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Transacciones</span>
+                <span className="m-card-value">{v.transacciones}</span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Efectivo</span>
+                <span className="m-card-value">
+                  $
+                  {v.efectivo.toLocaleString("en", {
+                    minimumFractionDigits: 2,
+                  })}
+                </span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Tarjeta</span>
+                <span className="m-card-value">
+                  $
+                  {v.tarjeta.toLocaleString("en", { minimumFractionDigits: 2 })}
+                </span>
+              </div>
+              <div className="m-card-row">
+                <span className="m-card-label">Transferencia</span>
+                <span className="m-card-value">
+                  $
+                  {v.transferencia.toLocaleString("en", {
+                    minimumFractionDigits: 2,
+                  })}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );

@@ -129,6 +129,33 @@ export default function Inventario() {
             })}
           </tbody>
         </table>
+        <div className="mobile-cards">
+          {inventario.map((i) => {
+            const isLow = i.stock < i.minStock;
+            return (
+              <div className="m-card" key={i.producto}>
+                <div className="m-card-header">
+                  <span className="m-card-title">{i.producto}</span>
+                  <span className={`badge ${isLow ? "b-void" : "b-paid"}`}>
+                    {isLow ? "Bajo" : "OK"}
+                  </span>
+                </div>
+                <div className="m-card-row">
+                  <span className="m-card-label">Stock actual</span>
+                  <span className="m-card-value">{i.stock}</span>
+                </div>
+                <div className="m-card-row">
+                  <span className="m-card-label">Stock mínimo</span>
+                  <span className="m-card-value">{i.minStock}</span>
+                </div>
+                <div className="m-card-row">
+                  <span className="m-card-label">Último restock</span>
+                  <span className="m-card-value">{i.ultimoRestock}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </>
   );
