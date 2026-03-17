@@ -1,17 +1,3 @@
-const viewActions = {
-  "Panel general": ["export", "nueva-venta"],
-  "Nueva venta": [],
-  Catálogo: ["nuevo-producto"],
-  Inventario: ["export"],
-  Clientes: ["nuevo-cliente"],
-  Facturación: ["export", "nuevo-cfdi"],
-  Ventas: ["export"],
-  Productos: ["export"],
-  "Caja / Turnos": ["export"],
-  Configuración: [],
-  Empleados: ["nuevo-empleado"],
-};
-
 const actionConfig = {
   export: {
     label: "Exportar",
@@ -76,7 +62,12 @@ const actionConfig = {
   },
 };
 
-export default function Topbar({ title = "Panel general", onMenuToggle }) {
+export default function Topbar({
+  title = "Panel general",
+  subtitle = "Vista operativa",
+  actions = [],
+  onMenuToggle,
+}) {
   const now = new Date();
   const dateStr = now
     .toLocaleDateString("es-MX", {
@@ -90,8 +81,6 @@ export default function Topbar({ title = "Panel general", onMenuToggle }) {
     hour: "2-digit",
     minute: "2-digit",
   });
-
-  const actions = viewActions[title] || [];
 
   return (
     <div className="topbar">
@@ -118,7 +107,7 @@ export default function Topbar({ title = "Panel general", onMenuToggle }) {
         <div>
           <div className="page-title">{title}</div>
           <div className="page-sub">
-            {dateStr} — {timeStr}
+            {subtitle} · {dateStr} — {timeStr}
           </div>
         </div>
       </div>

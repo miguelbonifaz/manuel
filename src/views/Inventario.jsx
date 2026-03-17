@@ -96,18 +96,18 @@ export default function Inventario() {
       </div>
 
       <div className="tx-panel">
-        <div className="panel-hd" style={{ marginBottom: "1rem" }}>
+        <div className="panel-hd">
           <span className="panel-title">Control de inventario</span>
           <span className="panel-chip">TIEMPO REAL</span>
         </div>
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
               <th>Producto</th>
-              <th>Stock actual</th>
-              <th>Stock mínimo</th>
-              <th>Estado</th>
-              <th>Último restock</th>
+              <th className="col-count">Stock actual</th>
+              <th className="col-count">Stock mínimo</th>
+              <th className="col-status">Estado</th>
+              <th className="col-date">Último restock</th>
             </tr>
           </thead>
           <tbody>
@@ -115,15 +115,15 @@ export default function Inventario() {
               const isLow = i.stock < i.minStock;
               return (
                 <tr key={i.producto}>
-                  <td style={{ fontWeight: 500 }}>{i.producto}</td>
-                  <td className="mono">{i.stock}</td>
-                  <td className="mono">{i.minStock}</td>
-                  <td>
+                  <td className="cell-strong">{i.producto}</td>
+                  <td className="mono col-count">{i.stock}</td>
+                  <td className="mono col-count">{i.minStock}</td>
+                  <td className="col-status">
                     <span className={`badge ${isLow ? "b-void" : "b-paid"}`}>
                       {isLow ? "Bajo" : "OK"}
                     </span>
                   </td>
-                  <td className="mono">{i.ultimoRestock}</td>
+                  <td className="mono col-date">{i.ultimoRestock}</td>
                 </tr>
               );
             })}

@@ -88,28 +88,30 @@ const productos = [
 export default function Catalogo() {
   return (
     <>
-      <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 12 }}>
-        {productos.length} productos registrados
+      <div className="view-meta">
+        <div className="view-summary">
+          <strong>{productos.length}</strong> productos registrados
+        </div>
       </div>
       <div className="tx-panel">
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
-              <th>SKU</th>
+              <th className="col-code">SKU</th>
               <th>Producto</th>
-              <th>Categoría</th>
-              <th>Precio</th>
-              <th>Estado</th>
+              <th className="col-code">Categoría</th>
+              <th className="col-price">Precio</th>
+              <th className="col-status">Estado</th>
             </tr>
           </thead>
           <tbody>
             {productos.map((p) => (
               <tr key={p.sku}>
-                <td className="mono">{p.sku}</td>
-                <td style={{ fontWeight: 500 }}>{p.nombre}</td>
-                <td>{p.categoria}</td>
+                <td className="mono col-code">{p.sku}</td>
+                <td className="cell-strong">{p.nombre}</td>
+                <td className="cell-ellipsis">{p.categoria}</td>
                 <td className="amt">${p.precio.toFixed(2)}</td>
-                <td>
+                <td className="col-status">
                   <span
                     className={`badge ${p.estado === "Activo" ? "b-paid" : "b-void"}`}
                   >

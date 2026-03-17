@@ -60,29 +60,29 @@ const clientes = [
 export default function Clientes() {
   return (
     <>
-      <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 12 }}>
-        {clientes.length} clientes registrados
+      <div className="view-meta">
+        <div className="view-summary">
+          <strong>{clientes.length}</strong> clientes registrados
+        </div>
       </div>
       <div className="tx-panel">
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
               <th>Cliente</th>
-              <th>RFC</th>
-              <th>Email</th>
-              <th>Teléfono</th>
-              <th>Total compras</th>
+              <th className="col-code">RFC</th>
+              <th className="col-email">Email</th>
+              <th className="col-code">Teléfono</th>
+              <th className="col-price">Total compras</th>
             </tr>
           </thead>
           <tbody>
             {clientes.map((c) => (
               <tr key={c.rfc}>
-                <td style={{ fontWeight: 500 }}>{c.nombre}</td>
-                <td className="mono">{c.rfc}</td>
-                <td style={{ color: "var(--muted)", fontSize: 12 }}>
-                  {c.email}
-                </td>
-                <td className="mono">{c.telefono}</td>
+                <td className="cell-strong">{c.nombre}</td>
+                <td className="mono col-code">{c.rfc}</td>
+                <td className="cell-muted cell-ellipsis">{c.email}</td>
+                <td className="mono col-code">{c.telefono}</td>
                 <td className="amt">
                   $
                   {c.compras.toLocaleString("en", { minimumFractionDigits: 2 })}

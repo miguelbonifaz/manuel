@@ -16,6 +16,7 @@ import ReporteProductos from "./views/ReporteProductos";
 import CajaTurnos from "./views/CajaTurnos";
 import Configuracion from "./views/Configuracion";
 import Empleados from "./views/Empleados";
+import { viewMeta } from "./config/viewMeta";
 
 function Dashboard() {
   return (
@@ -49,6 +50,11 @@ export default function App() {
   const [active, setActive] = useState("Panel general");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const View = views[active] || Dashboard;
+  const meta = viewMeta[active] || {
+    heading: active,
+    subheading: "Vista operativa",
+    actions: [],
+  };
 
   function handleNav(label) {
     setActive(label);
@@ -64,7 +70,12 @@ export default function App() {
         onClose={() => setSidebarOpen(false)}
       />
       <div className="main">
-        <Topbar title={active} onMenuToggle={() => setSidebarOpen(true)} />
+        <Topbar
+          title={meta.heading}
+          subtitle={meta.subheading}
+          actions={meta.actions}
+          onMenuToggle={() => setSidebarOpen(true)}
+        />
         <div className="content">
           <View />
         </div>

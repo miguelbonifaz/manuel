@@ -89,32 +89,34 @@ const badgeMap = {
 export default function Facturacion() {
   return (
     <>
-      <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 12 }}>
-        {facturas.length} CFDI emitidos
+      <div className="view-meta">
+        <div className="view-summary">
+          <strong>{facturas.length}</strong> CFDI emitidos
+        </div>
       </div>
       <div className="tx-panel">
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
-              <th>Folio</th>
-              <th>UUID</th>
-              <th>Fecha</th>
+              <th className="col-code">Folio</th>
+              <th className="col-code">UUID</th>
+              <th className="col-date">Fecha</th>
               <th>Cliente</th>
-              <th>Subtotal</th>
-              <th>IVA 16%</th>
-              <th>Total</th>
-              <th>Estado</th>
+              <th className="col-price">Subtotal</th>
+              <th className="col-price">IVA 16%</th>
+              <th className="col-price">Total</th>
+              <th className="col-status">Estado</th>
             </tr>
           </thead>
           <tbody>
             {facturas.map((f) => (
               <tr key={f.folio}>
-                <td className="mono">{f.folio}</td>
-                <td className="mono" style={{ fontSize: 10 }}>
+                <td className="mono col-code">{f.folio}</td>
+                <td className="mono col-code" style={{ fontSize: 10 }}>
                   {f.uuid}
                 </td>
-                <td className="mono">{f.fecha}</td>
-                <td style={{ fontWeight: 500 }}>{f.cliente}</td>
+                <td className="mono col-date">{f.fecha}</td>
+                <td className="cell-strong">{f.cliente}</td>
                 <td className="amt">
                   $
                   {f.subtotal.toLocaleString("en", {
@@ -122,15 +124,14 @@ export default function Facturacion() {
                   })}
                 </td>
                 <td
-                  className="amt"
-                  style={{ color: "var(--muted)", fontWeight: 400 }}
+                  className="amt cell-money-soft"
                 >
                   ${f.iva.toLocaleString("en", { minimumFractionDigits: 2 })}
                 </td>
                 <td className="amt">
                   ${f.total.toLocaleString("en", { minimumFractionDigits: 2 })}
                 </td>
-                <td>
+                <td className="col-status">
                   <span className={`badge ${badgeMap[f.estado].cls}`}>
                     {badgeMap[f.estado].label}
                   </span>

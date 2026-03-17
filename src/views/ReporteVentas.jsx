@@ -109,37 +109,37 @@ export default function ReporteVentas() {
       </div>
 
       <div className="tx-panel">
-        <div className="panel-hd" style={{ marginBottom: "1rem" }}>
+        <div className="panel-hd">
           <span className="panel-title">Ventas por día</span>
           <span className="panel-chip">ÚLTIMOS 7 DÍAS</span>
         </div>
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
-              <th>Fecha</th>
-              <th>Transacciones</th>
-              <th>Efectivo</th>
-              <th>Tarjeta</th>
-              <th>Transferencia</th>
-              <th>Total</th>
+              <th className="col-date">Fecha</th>
+              <th className="col-count">Transacciones</th>
+              <th className="col-price">Efectivo</th>
+              <th className="col-price">Tarjeta</th>
+              <th className="col-price">Transferencia</th>
+              <th className="col-price">Total</th>
             </tr>
           </thead>
           <tbody>
             {ventasDiarias.map((v) => (
               <tr key={v.fecha}>
-                <td className="mono">{v.fecha}</td>
-                <td className="mono">{v.transacciones}</td>
-                <td className="amt" style={{ fontWeight: 400 }}>
+                <td className="mono col-date">{v.fecha}</td>
+                <td className="mono col-count">{v.transacciones}</td>
+                <td className="amt cell-money-soft">
                   $
                   {v.efectivo.toLocaleString("en", {
                     minimumFractionDigits: 2,
                   })}
                 </td>
-                <td className="amt" style={{ fontWeight: 400 }}>
+                <td className="amt cell-money-soft">
                   $
                   {v.tarjeta.toLocaleString("en", { minimumFractionDigits: 2 })}
                 </td>
-                <td className="amt" style={{ fontWeight: 400 }}>
+                <td className="amt cell-money-soft">
                   $
                   {v.transferencia.toLocaleString("en", {
                     minimumFractionDigits: 2,

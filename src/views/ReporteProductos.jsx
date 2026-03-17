@@ -65,34 +65,32 @@ export default function ReporteProductos() {
     <>
       <div className="panels-row">
         <div className="tx-panel">
-          <div className="panel-hd" style={{ marginBottom: "1rem" }}>
-            <span className="panel-title">Top productos — Semana</span>
+          <div className="panel-hd">
+            <span className="panel-title">Top de productos por semana</span>
             <span className="panel-chip">UNIDADES</span>
           </div>
-          <table>
+          <table className="data-table">
             <thead>
               <tr>
-                <th>#</th>
+                <th className="col-rank">#</th>
                 <th>Producto</th>
-                <th>Categoría</th>
-                <th>Unidades</th>
-                <th>Ingresos</th>
+                <th className="col-code">Categoría</th>
+                <th className="col-count">Unidades</th>
+                <th className="col-price">Ingresos</th>
               </tr>
             </thead>
             <tbody>
               {topProductos.map((p, i) => (
                 <tr key={p.nombre}>
                   <td
-                    className="mono"
+                    className="mono col-rank"
                     style={{ color: i === 0 ? "var(--accent)" : undefined }}
                   >
                     {i + 1}
                   </td>
-                  <td style={{ fontWeight: 500 }}>{p.nombre}</td>
-                  <td style={{ fontSize: 12, color: "var(--muted)" }}>
-                    {p.categoria}
-                  </td>
-                  <td>
+                  <td className="cell-strong">{p.nombre}</td>
+                  <td className="cell-muted">{p.categoria}</td>
+                  <td className="col-count">
                     <div
                       style={{ display: "flex", alignItems: "center", gap: 8 }}
                     >

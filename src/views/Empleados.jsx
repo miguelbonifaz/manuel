@@ -48,61 +48,44 @@ export default function Empleados() {
 
   return (
     <>
-      <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 12 }}>
-        {activos} activos de {empleados.length} empleados
+      <div className="view-meta">
+        <div className="view-summary">
+          <strong>{activos}</strong> activos de {empleados.length} empleados
+        </div>
       </div>
       <div className="tx-panel">
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
               <th>Empleado</th>
-              <th>Rol</th>
-              <th>Email</th>
-              <th>Turno</th>
-              <th>Estado</th>
+              <th className="col-code">Rol</th>
+              <th className="col-email">Email</th>
+              <th className="col-shift">Turno</th>
+              <th className="col-status">Estado</th>
             </tr>
           </thead>
           <tbody>
             {empleados.map((e) => (
               <tr key={e.email}>
                 <td>
-                  <div
-                    style={{ display: "flex", alignItems: "center", gap: 10 }}
-                  >
+                  <div className="cell-stack">
                     <div
-                      style={{
-                        width: 30,
-                        height: 30,
-                        borderRadius: 8,
-                        background:
-                          e.estado === "activo"
-                            ? "linear-gradient(135deg, var(--accent), var(--accent2))"
-                            : "var(--surface3)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: 11,
-                        fontWeight: 700,
-                        color: e.estado === "activo" ? "#fff" : "var(--muted)",
-                        flexShrink: 0,
-                      }}
+                      className={`employee-avatar${e.estado === "activo" ? "" : " inactive"}`}
                     >
                       {e.nombre
                         .split(" ")
                         .map((n) => n[0])
                         .join("")}
                     </div>
-                    <span style={{ fontWeight: 500 }}>{e.nombre}</span>
+                    <span className="cell-strong cell-ellipsis">{e.nombre}</span>
                   </div>
                 </td>
                 <td>{e.rol}</td>
-                <td style={{ fontSize: 12, color: "var(--muted)" }}>
-                  {e.email}
-                </td>
-                <td className="mono" style={{ fontSize: 11 }}>
+                <td className="cell-muted cell-ellipsis">{e.email}</td>
+                <td className="mono col-shift" style={{ fontSize: 11 }}>
                   {e.turno}
                 </td>
-                <td>
+                <td className="col-status">
                   <span
                     className={`badge ${e.estado === "activo" ? "b-paid" : "b-void"}`}
                   >

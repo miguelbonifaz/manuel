@@ -126,30 +126,30 @@ export default function CajaTurnos() {
       </div>
 
       <div className="tx-panel">
-        <div className="panel-hd" style={{ marginBottom: "1rem" }}>
+        <div className="panel-hd">
           <span className="panel-title">Historial de turnos</span>
           <span className="panel-chip">ÚLTIMOS 5 DÍAS</span>
         </div>
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
-              <th>Fecha</th>
+              <th className="col-date">Fecha</th>
               <th>Cajero</th>
-              <th>Apertura</th>
-              <th>Cierre</th>
-              <th>Monto apertura</th>
-              <th>Monto cierre</th>
-              <th>Estado</th>
+              <th className="col-count">Apertura</th>
+              <th className="col-count">Cierre</th>
+              <th className="col-price">Monto apertura</th>
+              <th className="col-price">Monto cierre</th>
+              <th className="col-status">Estado</th>
             </tr>
           </thead>
           <tbody>
             {turnos.map((t, i) => (
               <tr key={`${t.fecha}-${t.cajero}-${i}`}>
-                <td className="mono">{t.fecha}</td>
-                <td style={{ fontWeight: 500 }}>{t.cajero}</td>
-                <td className="mono">{t.apertura}</td>
-                <td className="mono">{t.cierre}</td>
-                <td className="amt" style={{ fontWeight: 400 }}>
+                <td className="mono col-date">{t.fecha}</td>
+                <td className="cell-strong">{t.cajero}</td>
+                <td className="mono col-count">{t.apertura}</td>
+                <td className="mono col-count">{t.cierre}</td>
+                <td className="amt cell-money-soft">
                   $
                   {t.montoApertura.toLocaleString("en", {
                     minimumFractionDigits: 2,
@@ -160,7 +160,7 @@ export default function CajaTurnos() {
                     ? `$${t.montoCierre.toLocaleString("en", { minimumFractionDigits: 2 })}`
                     : "—"}
                 </td>
-                <td>
+                <td className="col-status">
                   <span
                     className={`badge ${t.estado === "abierto" ? "b-pend" : "b-paid"}`}
                   >
